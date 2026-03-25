@@ -1,0 +1,96 @@
+# RustFront Lint Configuration
+# Rust Clippy-style linting for JavaScript/TypeScript
+
+[lint]
+# Lint level: "deny" | "warn" | "allow"
+level = "warn"
+
+# Memory Safety Lints
+[lint.memory]
+no-unsafe = "deny"                  # Forbid unsafe operations
+no-memory-leak = "deny"             # Detect potential memory leaks
+no-dangling-pointer = "deny"        # Prevent dangling references
+use-after-free = "deny"             # Prevent use after free
+double-free = "deny"                # Prevent double free
+
+# Null Safety Lints
+[lint.nullability]
+explicit-option-type = "warn"       # Use Option<T> instead of T | null
+no-null-assertion = "warn"          # Avoid using ! operator
+require-null-check = "warn"         # Check for null before access
+no-unwrap = "warn"                  # Prefer unwrap_or or match
+no-expect = "warn"                  # Handle Option/Result properly
+
+# Error Handling Lints
+[lint.errors]
+explicit-result-type = "warn"       # Use Result<T, E> for fallible ops
+no-panic = "deny"                   # No panic! in production code
+handle-all-errors = "deny"          # All errors must be handled
+no-ignored-promise = "deny"         # Don't ignore Promise results
+exhaustive-error-handling = "warn"  # Cover all error cases
+
+# Type Safety Lints
+[lint.types]
+exhaustive-match = "deny"           # All match branches required
+no-any-type = "warn"                # Avoid 'any' type
+no-implicit-coercion = "warn"       # Explicit type conversions
+no-unsafe-cast = "warn"             # Avoid as casts without checks
+strict-boolean-expressions = "warn" # Boolean expressions must be bool
+
+# Concurrency Lints
+[lint.concurrency]
+no-data-race = "deny"               # Prevent data races
+no-send-across-threads = "deny"     # Check Send trait
+proper-lifetime = "deny"            # Validate lifetimes
+no-blocking-in-async = "warn"       # Don't block async executor
+atomic-ordering = "warn"            # Use proper atomic ordering
+
+# Performance Lints
+[lint.performance]
+no-clone-on-copy = "warn"           # Use Copy instead of Clone
+large-stack-arrays = "warn"         # Large arrays should be heap
+inefficient-to-string = "warn"      # Optimize string conversions
+unnecessary-allocation = "warn"     # Avoid needless heap allocation
+prefer-iter = "warn"                # Use iterators over loops
+
+# Code Quality Lints
+[lint.quality]
+unused-variables = "warn"           # Warn on unused variables
+dead-code = "warn"                  # Warn on unreachable code
+similar-names = "warn"              # Catch typos in variable names
+too-many-arguments = "warn"         # Functions with >7 args
+cognitive-complexity = "warn"       # Function too complex
+
+# Integer Overflow Lints
+[lint.overflow]
+integer-overflow = "warn"           # Check for overflow
+integer-division = "warn"           # Check division by zero
+shift-overflow = "warn"             # Check bit shift overflow
+
+# Array Bounds Lints
+[lint.bounds]
+array-indexing = "warn"             # Check array bounds
+slice-indexing = "warn"             # Check slice bounds
+buffer-overflow = "deny"            # Prevent buffer overflow
+
+# Resource Management
+[lint.resources]
+resource-leak = "warn"              # Check for leaked resources
+missing-cleanup = "warn"            # useEffect missing cleanup
+file-not-closed = "warn"            # Files must be closed
+connection-not-closed = "warn"      # Network connections
+
+# React-Specific Lints
+[lint.react]
+missing-key-prop = "deny"           # Key prop in lists
+hook-dependencies = "warn"          # Correct useEffect deps
+rules-of-hooks = "deny"             # Follow hook rules
+no-unstable-deps = "warn"           # Stable dependencies
+exhaustive-deps = "warn"            # All deps listed
+
+[format]
+# Formatting options (rustfmt style)
+indent_style = "spaces"
+indent_width = 4
+line_width = 100
+use_small_heuristics = "Default"

@@ -1,0 +1,60 @@
+{
+  "name": "rustfront-cli",
+  "version": "0.1.0",
+  "description": "CLI tool for RustFront - compile .rfx files to Rust and WASM",
+  "main": "dist/index.js",
+  "bin": {
+    "rustfront": "./bin/rustfront.js",
+    "rfx": "./bin/rustfront.js"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "native",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc && pnpm build:native",
+    "build:native": "cd ../../crates/rustfront-cli-native && cargo build --release && cp ../../target/release/rustfront-cli ./native/rustfront-cli",
+    "dev": "tsc --watch",
+    "test": "vitest",
+    "lint": "eslint src",
+    "clean": "rm -rf dist native",
+    "postinstall": "node scripts/postinstall.js"
+  },
+  "keywords": [
+    "rustfront",
+    "cli",
+    "compiler",
+    "rfx",
+    "rust",
+    "wasm",
+    "toolchain"
+  ],
+  "author": "RustFront Contributors",
+  "license": "MIT OR Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/rustfront.git",
+    "directory": "packages/rustfront-cli"
+  },
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "commander": "^11.0.0",
+    "ora": "^7.0.0",
+    "prompts": "^2.4.2",
+    "chokidar": "^3.5.3",
+    "open": "^9.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/prompts": "^2.4.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.0.0",
+    "vitest": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

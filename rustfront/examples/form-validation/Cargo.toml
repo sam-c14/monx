@@ -1,0 +1,32 @@
+[package]
+name = "form-validation"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+wasm-bindgen = "0.2"
+web-sys = { version = "0.3", features = [
+    "console",
+    "Document",
+    "Element",
+    "HtmlElement",
+    "HtmlInputElement",
+    "Node",
+    "Window",
+    "Event",
+    "EventTarget",
+] }
+js-sys = "0.3"
+console_error_panic_hook = "0.1"
+
+# Path to rustfront-core
+rustfront-core = { path = "../../crates/rustfront-core" }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"

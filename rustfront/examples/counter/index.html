@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RustFront Counter - .rfx → Rust → WASM</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 42px;
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-top: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        #app {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 60px 40px;
+        }
+
+        .counter {
+            text-align: center;
+        }
+
+        .counter h1 {
+            color: #667eea;
+            font-size: 36px;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        button {
+            width: 60px;
+            height: 60px;
+            font-size: 32px;
+            border: none;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .count {
+            font-size: 72px;
+            font-weight: 200;
+            color: #333;
+            min-width: 120px;
+            display: inline-block;
+        }
+
+        .info {
+            color: #666;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        .compilation-info {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .compilation-info h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .compilation-steps {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .step {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            border: 2px solid #667eea;
+            font-weight: 500;
+            color: #667eea;
+        }
+
+        .arrow {
+            font-size: 24px;
+            color: #667eea;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .metric {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .metric-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        .console-hint {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+        }
+
+        .console-hint::before {
+            content: "💻 Console Logs:";
+            display: block;
+            color: #a6e22e;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .compilation-steps {
+                flex-direction: column;
+            }
+
+            .arrow {
+                transform: rotate(90deg);
+            }
+
+            .metrics {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🦀 RustFront Counter</h1>
+            <p>Real Rust Compilation Pipeline</p>
+            <div class="badge">.rfx → Rust → WASM → Browser</div>
+        </div>
+
+        <div id="app">
+            <div style="text-align: center; color: #999;">
+                Loading WASM module...
+            </div>
+        </div>
+
+        <div class="compilation-info">
+            <h3>Compilation Pipeline</h3>
+            <div class="compilation-steps">
+                <div class="step">Counter.rfx</div>
+                <div class="arrow">→</div>
+                <div class="step">Rust Code</div>
+                <div class="arrow">→</div>
+                <div class="step">WASM Binary</div>
+                <div class="arrow">→</div>
+                <div class="step">Browser</div>
+            </div>
+
+            <div class="metrics">
+                <div class="metric">
+                    <div class="metric-value">~15 KB</div>
+                    <div class="metric-label">WASM Size</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">0ms</div>
+                    <div class="metric-label">Hydration</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">Native</div>
+                    <div class="metric-label">Speed</div>
+                </div>
+            </div>
+
+            <div class="console-hint">
+                Open DevTools (F12) to see:<br>
+                • Rust code execution logs<br>
+                • Fine-grained reactivity updates<br>
+                • Zero JavaScript runtime!
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        async function init() {
+            try {
+                // Import the WASM module and start function
+                const { default: wasmInit, start } = await import('./pkg/counter_rfx.js');
+
+                // Initialize WASM
+                await wasmInit();
+
+                console.log('%c✅ WASM module loaded successfully!', 'color: green; font-size: 16px;');
+                console.log('%c🦀 This is pure Rust code running in your browser!', 'color: orange; font-size: 14px;');
+                console.log('%c⚡ Compiled from .rfx → Rust → WASM', 'color: blue; font-size: 14px;');
+
+                // Call the start function to mount the Counter
+                start();
+
+            } catch (error) {
+                console.error('Failed to load WASM:', error);
+                document.getElementById('app').innerHTML = `
+                    <div style="color: red; text-align: center;">
+                        <h2>WASM Module Not Built Yet</h2>
+                        <p>Run the following commands to build:</p>
+                        <pre style="background: #f0f0f0; padding: 20px; border-radius: 8px; text-align: left; margin: 20px 0;">
+cd examples/counter-rfx
+wasm-pack build --target web
+                        </pre>
+                        <p>Then refresh this page.</p>
+                    </div>
+                `;
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>

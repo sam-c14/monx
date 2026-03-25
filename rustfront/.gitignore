@@ -1,0 +1,47 @@
+# Build artifacts (like node_modules for npm)
+/target
+**/target/
+**/pkg/
+*.wasm
+*.wasm.d.ts
+Cargo.lock
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Build output
+dist/
+build/
+out/
+
+# Temporary files
+.tmp/
+tmp/
+temp/
+
+# RustFront specific
+.rustfront/
+*.rfx.rs           # Generated Rust from .rfx files

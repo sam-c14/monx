@@ -1,0 +1,15 @@
+{
+  "name": "@rustfront/example-form-validation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RustFront Form Validation Example - Complex state management and validation",
+  "scripts": {
+    "dev": "serve . -p 3001",
+    "build": "wasm-pack build --target web --release",
+    "build:dev": "wasm-pack build --target web --dev",
+    "clean": "rm -rf pkg target"
+  },
+  "devDependencies": {
+    "serve": "^14.2.0"
+  }
+}

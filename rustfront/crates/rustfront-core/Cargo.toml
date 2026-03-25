@@ -1,0 +1,19 @@
+[package]
+name = "rustfront-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+wasm-bindgen.workspace = true
+web-sys.workspace = true
+js-sys.workspace = true
+wasm-bindgen-futures.workspace = true
+futures.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+once_cell.workspace = true
+thiserror.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]

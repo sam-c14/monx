@@ -1,0 +1,30 @@
+[package]
+name = "rustfront-compiler"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "RustFront compiler - transpiles .rfx files to Rust code"
+repository = "https://github.com/yourusername/rustfront"
+keywords = ["rustfront", "compiler", "rfx", "transpiler", "wasm"]
+categories = ["compilers", "wasm", "web-programming"]
+
+[lib]
+crate-type = ["lib"]
+
+[dependencies]
+# Parsing and code generation
+syn = { workspace = true }
+quote = { workspace = true }
+proc-macro2 = { workspace = true }
+
+# Error handling
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+
+# Serialization
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+# Testing
+pretty_assertions = "1.4"

@@ -1,0 +1,15 @@
+{
+  "name": "@rustfront/example-counter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RustFront Counter Example - Basic reactivity and state management",
+  "scripts": {
+    "dev": "serve . -p 3000",
+    "build": "wasm-pack build --target web --release",
+    "build:dev": "wasm-pack build --target web --dev",
+    "clean": "rm -rf pkg target"
+  },
+  "devDependencies": {
+    "serve": "^14.2.0"
+  }
+}

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation - RustFront Example</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .required {
+            color: #e53e3e;
+            margin-left: 4px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        input.error {
+            border-color: #e53e3e;
+        }
+
+        input.error:focus {
+            box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.1);
+        }
+
+        .error-message {
+            display: block;
+            color: #e53e3e;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .password-requirements {
+            margin-top: 6px;
+        }
+
+        .password-requirements small {
+            color: #718096;
+            font-size: 12px;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .submit-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-button:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .submit-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .success-message {
+            background: #38a169;
+            color: white;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            font-size: 14px;
+            font-weight: 500;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 24px;
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .footer-text a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-text a:hover {
+            text-decoration: underline;
+        }
+
+        #app {
+            width: 100%;
+        }
+
+        .loading {
+            text-align: center;
+            color: white;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="loading">Loading form...</div>
+    </div>
+
+    <!--
+        In production, this would be:
+        <script type="module">
+            import init, { start } from './pkg/form_validation.js';
+            await init();
+            start();
+        </script>
+
+        But since we're in development mode showing source files only,
+        this is where the compiled WASM would load.
+
+        Developer workflow:
+        1. Write Form.rfx (this is what you see in the repo)
+        2. Run: rustfront dev
+        3. CLI compiles Form.rfx → Rust → WASM (in memory or .rustfront/ cache)
+        4. Dev server serves the app
+        5. Build artifacts (pkg/) are never committed
+    -->
+
+    <script>
+        // Development mode message
+        document.getElementById('app').innerHTML = `
+            <div class="form-container">
+                <div class="form-card">
+                    <h1>🦀 RustFront Form Example</h1>
+                    <p class="subtitle">Source Files Demonstration</p>
+
+                    <div style="background: #ebf8ff; border-left: 4px solid #4299e1; padding: 20px; border-radius: 4px; margin: 20px 0;">
+                        <h3 style="color: #2c5282; margin-bottom: 12px;">📝 What This Example Shows</h3>
+                        <p style="color: #2d3748; font-size: 14px; line-height: 1.6; margin-bottom: 12px;">
+                            This demonstrates RustFront's <strong>development workflow</strong> - similar to React/Vue:
+                        </p>
+                        <ul style="color: #4a5568; font-size: 14px; line-height: 1.8; margin-left: 20px;">
+                            <li><strong>Write</strong> Form.rfx (React-like syntax)</li>
+                            <li><strong>Run</strong> <code style="background: #bee3f8; padding: 2px 6px; border-radius: 3px;">pnpm dev</code></li>
+                            <li><strong>Builds</strong> automatically to WASM (hidden in pkg/)</li>
+                            <li><strong>No build artifacts</strong> committed to repo!</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: #f7fafc; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                        <h3 style="color: #667eea; margin-bottom: 12px;">📂 What's in the Repo</h3>
+                        <pre style="background: #2d3748; color: #f7fafc; padding: 16px; border-radius: 6px; overflow-x: auto; font-size: 13px; line-height: 1.6;"><code>examples/form-validation/
+├── Form.rfx          ← SOURCE (committed)
+├── package.json      ← Dev scripts (committed)
+├── Cargo.toml        ← Config (committed)
+├── index.html        ← HTML (committed)
+└── README.md         ← Docs (committed)
+
+# NOT in repo (auto-generated):
+├── pkg/              ← Build output (gitignored)
+├── target/           ← Rust cache (gitignored)
+└── src/lib.rs        ← Generated Rust (gitignored)</code></pre>
+                    </div>
+
+                    <div style="background: #fff5f5; border-left: 4px solid #e53e3e; padding: 16px; border-radius: 4px; margin: 20px 0;">
+                        <h3 style="color: #c53030; margin-bottom: 8px;">⚠️ Development Status</h3>
+                        <p style="color: #742a2a; font-size: 14px; line-height: 1.6;">
+                            <strong>The .rfx → Rust compiler is under development.</strong><br>
+                            This example shows the SOURCE FILES and project structure.<br>
+                            For a WORKING example, see: <a href="../counter/" style="color: #667eea; text-decoration: underline;">Counter Example</a>
+                        </p>
+                    </div>
+
+                    <div style="background: #f0fff4; border-left: 4px solid #38a169; padding: 16px; border-radius: 4px;">
+                        <h3 style="color: #2f855a; margin-bottom: 8px;">✅ What Works Now</h3>
+                        <ul style="color: #276749; font-size: 14px; line-height: 1.8; margin-left: 20px;">
+                            <li><strong>Project Structure</strong> - Professional monorepo setup</li>
+                            <li><strong>CLI Scaffolding</strong> - <code style="background: #c6f6d5; padding: 2px 6px; border-radius: 3px;">npx create-rustfront my-app</code></li>
+                            <li><strong>Dev Server</strong> - <code style="background: #c6f6d5; padding: 2px 6px; border-radius: 3px;">pnpm dev</code></li>
+                            <li><strong>Counter Example</strong> - Working Rust → WASM compilation</li>
+                            <li><strong>Reactive System</strong> - Signal, Memo, Effect primitives</li>
+                        </ul>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 30px;">
+                        <a href="../counter/" style="display: inline-block; padding: 14px 28px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);">
+                            See Working Counter Example →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        `;
+    </script>
+</body>
+</html>

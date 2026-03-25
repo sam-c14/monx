@@ -1,0 +1,49 @@
+{
+  "name": "rustfront-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RustFront - A high-performance frontend framework with React-like syntax, compiled to Rust and WebAssembly",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "pnpm -r build",
+    "dev": "pnpm -r dev",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint",
+    "clean": "pnpm -r clean && cargo clean",
+    "build:rust": "cargo build --release",
+    "build:wasm": "cd examples/counter && wasm-pack build --target web --release",
+    "docs:dev": "cd docs && npm run dev",
+    "docs:build": "cd docs && npm run build",
+    "example:counter": "cd examples/counter && pnpm install && pnpm dev",
+    "example:form": "cd examples/form-validation && pnpm install && pnpm dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/rustfront.git"
+  },
+  "keywords": [
+    "rust",
+    "wasm",
+    "webassembly",
+    "frontend",
+    "framework",
+    "reactive",
+    "performance",
+    "jsx",
+    "rfx"
+  ],
+  "author": "RustFront Contributors",
+  "license": "MIT OR Apache-2.0",
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "serve": "^14.2.0",
+    "concurrently": "^8.2.0"
+  }
+}
